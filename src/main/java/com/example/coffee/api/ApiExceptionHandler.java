@@ -6,7 +6,7 @@ import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.*;
 
-@RestControllerAdvice(assignableTypes = {VersionedOrdersController.class, SupplierController.class})
+@RestControllerAdvice(assignableTypes = {VersionedOrdersController.class, SupplierController.class, OrderController.class, com.example.coffee.security.AuthController.class})
 public class ApiExceptionHandler {
   @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
   ProblemDetail validation() {

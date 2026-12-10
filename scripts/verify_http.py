@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify a freshly started app and the local mock; capture actual HTTP evidence."""
+import os
 import json
 import time
 import urllib.request
@@ -9,10 +10,19 @@ BASE = 'http://127.0.0.1:8080'
 MOCK = 'http://127.0.0.1:8091'
 records = []
 
+# Authenticate outside the evidence recorder so credentials and tokens stay out of its output.
+login = urllib.request.Request(BASE + '/api/auth/login', method='POST',
+    headers={'Content-Type': 'application/json'},
+    data=json.dumps({'username': 'admin', 'password': os.environ['ADMIN_PASSWORD']}).encode())
+with urllib.request.urlopen(login, timeout=10) as response:
+    bearer = 'Bearer ' + json.load(response)['accessToken']
+
 def request(path, data=None, status=200, base=BASE, raw=None):
     payload = json.dumps(data).encode() if data is not None else raw
     req = urllib.request.Request(base + path, data=payload,
         headers={'Content-Type': 'application/json'} if payload is not None else {})
+    if base == BASE and (path.startswith('/api/') or path.startswith('/orders')):
+        req.add_header('Authorization', bearer)
     start = time.monotonic()
     try:
         response = urllib.request.urlopen(req, timeout=20)

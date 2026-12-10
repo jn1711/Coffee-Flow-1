@@ -14,6 +14,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.event.*;
 import org.springframework.test.web.servlet.MockMvc;
 
+@org.springframework.security.test.context.support.WithMockUser(roles = "USER")
 @SpringBootTest
 @AutoConfigureMockMvc
 @RecordApplicationEvents
