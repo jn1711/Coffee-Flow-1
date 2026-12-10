@@ -1,0 +1,41 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:02:29.906+05:00  INFO 22611 --- [Coffee-Flow] [           main] com.example.coffee.CoffeeApplication     : Starting CoffeeApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 22611 (/home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow/target/Coffee-Flow-0.0.1-SNAPSHOT.jar started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:02:29.911+05:00  INFO 22611 --- [Coffee-Flow] [           main] com.example.coffee.CoffeeApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:02:34.930+05:00  INFO 22611 --- [Coffee-Flow] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-08T14:02:34.963+05:00  INFO 22611 --- [Coffee-Flow] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-08T14:02:34.964+05:00  INFO 22611 --- [Coffee-Flow] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.39]
+2026-12-08T14:02:35.027+05:00  INFO 22611 --- [Coffee-Flow] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-08T14:02:35.031+05:00  INFO 22611 --- [Coffee-Flow] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4986 ms
+2026-12-08T14:02:38.934+05:00  INFO 22611 --- [Coffee-Flow] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-08T14:02:38.964+05:00  INFO 22611 --- [Coffee-Flow] [           main] com.example.coffee.CoffeeApplication     : Started CoffeeApplication in 10.531 seconds (process running for 12.08)
+2026-12-08T14:02:39.529+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-08T14:02:39.530+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-08T14:02:39.532+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-08T14:02:40.399+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-1] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 756 ms
+2026-12-08T14:02:41.776+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-7] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 133 ms
+2026-12-08T14:02:41.931+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-8] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 147 ms
+2026-12-08T14:02:42.095+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-9] c.e.coffee.listener.BaristaListener      : Preparing LATTE for order df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5
+2026-12-08T14:02:42.097+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-9] c.e.c.listener.NotificationListener      : [df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5] Сіздің латтеңіз дайын
+2026-12-08T14:02:42.126+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-2] c.e.coffee.listener.BaristaListener      : Preparing ESPRESSO for order dd5ea405-fab5-409d-81d7-5b5f81021bd9
+2026-12-08T14:02:42.127+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-2] c.e.c.listener.NotificationListener      : [dd5ea405-fab5-409d-81d7-5b5f81021bd9] Сіздің эспрессоңыз дайын
+2026-12-08T14:02:42.145+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-5] c.e.coffee.listener.BaristaListener      : Preparing LATTE for order 2dd8264a-2d4a-484f-9110-c5b2774e76ca
+2026-12-08T14:02:42.146+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-5] c.e.c.listener.NotificationListener      : [2dd8264a-2d4a-484f-9110-c5b2774e76ca] Сіздің латтеңіз дайын
+2026-12-08T14:02:42.147+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-5] c.e.c.listener.NotificationListener      : [2dd8264a-2d4a-484f-9110-c5b2774e76ca] Қызметкерлерге: Сүт таусылып барады, 0 мл қалды
+2026-12-08T14:02:42.164+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-8] c.e.c.listener.NotificationListener      : [b9923ed5-3a6d-476c-a065-3b877c83e0a1] Тапсырыс қабылданбады: сүт жоқ (Not enough milk)
+2026-12-08T14:02:53.809+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-3] c.e.coffee.listener.BaristaListener      : Preparing ESPRESSO for order af846be4-7c1b-45af-b7b4-0db8aa7462e0
+2026-12-08T14:02:53.810+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-3] c.e.c.listener.NotificationListener      : [af846be4-7c1b-45af-b7b4-0db8aa7462e0] Сіздің эспрессоңыз дайын
+2026-12-08T14:02:53.810+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-3] c.e.c.listener.NotificationListener      : [af846be4-7c1b-45af-b7b4-0db8aa7462e0] Қызметкерлерге: Дән таусылып барады, 18 г қалды
+2026-12-08T14:02:53.826+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-5] c.e.coffee.listener.BaristaListener      : Preparing ESPRESSO for order bc869802-3833-4e91-bd9c-124cd003aeae
+2026-12-08T14:02:53.829+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-5] c.e.c.listener.NotificationListener      : [bc869802-3833-4e91-bd9c-124cd003aeae] C1 клиентіне тегін сусын тиесілі
+2026-12-08T14:02:53.829+05:00  INFO 22611 --- [Coffee-Flow] [nio-8080-exec-5] c.e.c.listener.NotificationListener      : [bc869802-3833-4e91-bd9c-124cd003aeae] Сіздің эспрессоңыз дайын
+2026-12-08T14:03:48.631+05:00  INFO 22611 --- [Coffee-Flow] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-08T14:03:48.637+05:00  INFO 22611 --- [Coffee-Flow] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete

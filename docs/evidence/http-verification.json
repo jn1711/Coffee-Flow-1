@@ -1,0 +1,778 @@
+{
+  "result": "PASS",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/swagger-ui.html",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Last-Modified": "Fri, 01 Feb 1980 00:00:00 GMT",
+        "Accept-Ranges": "bytes",
+        "Content-Type": "text/html",
+        "Content-Length": "734",
+        "Date": "Tue, 08 Dec 2026 09:02:41 GMT",
+        "Connection": "close"
+      },
+      "body": "<!-- HTML for static distribution bundle build -->\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Swagger UI</title>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"./swagger-ui.css\" />\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"index.css\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"./favicon-32x32.png\" sizes=\"32x32\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"./favicon-16x16.png\" sizes=\"16x16\" />\n  </head>\n\n  <body>\n    <div id=\"swagger-ui\"></div>\n    <script src=\"./swagger-ui-bundle.js\" charset=\"UTF-8\"> </script>\n    <script src=\"./swagger-ui-standalone-preset.js\" charset=\"UTF-8\"> </script>\n    <script src=\"./swagger-initializer.js\" charset=\"UTF-8\"> </script>\n  </body>\n</html>\n",
+      "seconds": 0.052
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/swagger-ui/index.html",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Last-Modified": "Fri, 01 Feb 1980 00:00:00 GMT",
+        "Accept-Ranges": "bytes",
+        "Content-Type": "text/html",
+        "Content-Length": "734",
+        "Date": "Tue, 08 Dec 2026 09:02:41 GMT",
+        "Connection": "close"
+      },
+      "body": "<!-- HTML for static distribution bundle build -->\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Swagger UI</title>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"./swagger-ui.css\" />\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"index.css\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"./favicon-32x32.png\" sizes=\"32x32\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"./favicon-16x16.png\" sizes=\"16x16\" />\n  </head>\n\n  <body>\n    <div id=\"swagger-ui\"></div>\n    <script src=\"./swagger-ui-bundle.js\" charset=\"UTF-8\"> </script>\n    <script src=\"./swagger-ui-standalone-preset.js\" charset=\"UTF-8\"> </script>\n    <script src=\"./swagger-initializer.js\" charset=\"UTF-8\"> </script>\n  </body>\n</html>\n",
+      "seconds": 0.006
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/v3/api-docs",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "6354",
+        "Date": "Tue, 08 Dec 2026 09:02:41 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"Coffee-Flow API\",\"version\":\"2.0\"},\"servers\":[{\"url\":\"http://127.0.0.1:8080\",\"description\":\"Generated server url\"}],\"paths\":{\"/orders\":{\"post\":{\"tags\":[\"order-controller\"],\"operationId\":\"place\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderRequest\"}}},\"required\":true},\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"*/*\":{\"schema\":{\"type\":\"string\"}}}}}}},\"/api/v2/orders\":{\"post\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыс қабылдау: JSON жауап\",\"operationId\":\"createV2\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderRequest\"},\"example\":{\"customerId\":\"C1\",\"drink\":\"LATTE\"}}},\"required\":true},\"responses\":{\"202\":{\"description\":\"Тапсырыс қабылданды\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderResponse\"},\"example\":{\"status\":\"READY\",\"customerId\":\"C1\",\"orderId\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\",\"drink\":\"LATTE\"}}}},\"400\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}}}},\"/api/v1/orders\":{\"post\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыс қабылдау: мәтіндік correlationId\",\"operationId\":\"createV1\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderRequest\"},\"example\":{\"customerId\":\"C1\",\"drink\":\"LATTE\"}}},\"required\":true},\"responses\":{\"202\":{\"description\":\"Тапсырыс қабылданды\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"text/plain\":{\"schema\":{\"type\":\"string\"},\"example\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\"}}},\"400\":{\"description\":\"RFC 9457 қате жауабы\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}},\"deprecated\":true}},\"/orders/{id}\":{\"get\":{\"tags\":[\"order-controller\"],\"operationId\":\"status\",\"parameters\":[{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"*/*\":{\"schema\":{\"type\":\"string\"}}}}}}},\"/api/v2/suppliers/ingredients/{ingredient}\":{\"get\":{\"tags\":[\"supplier-controller\"],\"summary\":\"Сыртқы жеткізушідегі ингредиент қолжетімділігін тексеру\",\"operationId\":\"availability\",\"parameters\":[{\"name\":\"ingredient\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/AvailabilityResponse\"},\"example\":{\"unit\":\"g\",\"availableQuantity\":1000,\"ingredientCode\":\"beans\"}}}},\"404\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}},\"503\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}}}},\"/api/v2/orders/{id}\":{\"get\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыс деректері мен күйін алу\",\"operationId\":\"getV2\",\"parameters\":[{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderResponse\"},\"example\":{\"status\":\"READY\",\"customerId\":\"C1\",\"orderId\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\",\"drink\":\"LATTE\"}}}},\"404\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}}}},\"/api/v1/orders/{id}\":{\"get\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыстың мәтіндік күйін алу\",\"operationId\":\"getV1\",\"parameters\":[{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders/{id}>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"text/plain\":{\"schema\":{\"type\":\"string\"},\"example\":\"READY\"}}},\"404\":{\"description\":\"RFC 9457 қате жауабы\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders/{id}>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}},\"deprecated\":true}}},\"components\":{\"schemas\":{\"OrderRequest\":{\"type\":\"object\",\"properties\":{\"customerId\":{\"type\":\"string\"},\"drink\":{\"type\":\"string\",\"enum\":[\"ESPRESSO\",\"CAPPUCCINO\",\"LATTE\"]}}},\"OrderResponse\":{\"type\":\"object\",\"description\":\"Тапсырыстың нақты ағымдағы күйі\",\"properties\":{\"orderId\":{\"type\":\"string\",\"example\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\"},\"customerId\":{\"type\":\"string\",\"example\":\"C1\"},\"drink\":{\"type\":\"string\",\"enum\":[\"ESPRESSO\",\"CAPPUCCINO\",\"LATTE\"],\"example\":\"LATTE\"},\"status\":{\"type\":\"string\",\"enum\":[\"NEW\",\"PREPARING\",\"READY\",\"REJECTED\"],\"example\":\"READY\"}}},\"AvailabilityResponse\":{\"type\":\"object\",\"properties\":{\"ingredientCode\":{\"type\":\"string\"},\"availableQuantity\":{\"type\":\"integer\",\"format\":\"int32\"},\"unit\":{\"type\":\"string\"}}},\"ApiProblem\":{\"type\":\"object\",\"properties\":{\"type\":{\"type\":\"string\",\"example\":\"urn:coffee-flow:error:order_not_found\"},\"title\":{\"type\":\"string\",\"example\":\"Not Found\"},\"status\":{\"type\":\"integer\",\"format\":\"int32\",\"example\":404},\"detail\":{\"type\":\"string\",\"example\":\"Order not found\"},\"instance\":{\"type\":\"string\",\"example\":\"/api/v2/orders/missing\"},\"code\":{\"type\":\"string\",\"example\":\"ORDER_NOT_FOUND\"}},\"required\":[\"code\",\"detail\",\"instance\",\"status\",\"title\",\"type\"]}}}}",
+      "seconds": 0.026
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/v3/api-docs/v1",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "3158",
+        "Date": "Tue, 08 Dec 2026 09:02:41 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"Coffee-Flow API\",\"version\":\"v1\"},\"servers\":[{\"url\":\"http://127.0.0.1:8080\",\"description\":\"Generated server url\"}],\"paths\":{\"/api/v1/orders\":{\"post\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыс қабылдау: мәтіндік correlationId\",\"operationId\":\"createV1\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderRequest\"},\"example\":{\"customerId\":\"C1\",\"drink\":\"LATTE\"}}},\"required\":true},\"responses\":{\"202\":{\"description\":\"Тапсырыс қабылданды\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"text/plain\":{\"schema\":{\"type\":\"string\"},\"example\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\"}}},\"400\":{\"description\":\"RFC 9457 қате жауабы\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}},\"deprecated\":true}},\"/api/v1/orders/{id}\":{\"get\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыстың мәтіндік күйін алу\",\"operationId\":\"getV1\",\"parameters\":[{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders/{id}>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"text/plain\":{\"schema\":{\"type\":\"string\"},\"example\":\"READY\"}}},\"404\":{\"description\":\"RFC 9457 қате жауабы\",\"headers\":{\"Deprecation\":{\"schema\":{\"type\":\"string\",\"example\":\"@1796601600\"}},\"Sunset\":{\"schema\":{\"type\":\"string\",\"example\":\"Mon, 07 Jun 2027 00:00:00 GMT\"}},\"Link\":{\"schema\":{\"type\":\"string\",\"example\":\"</api/v2/orders/{id}>; rel=\\\"successor-version\\\"\"}}},\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}},\"deprecated\":true}}},\"components\":{\"schemas\":{\"OrderRequest\":{\"type\":\"object\",\"description\":\"Кофе тапсырысы\",\"properties\":{\"customerId\":{\"type\":\"string\",\"example\":\"C1\",\"maxLength\":100,\"minLength\":0},\"drink\":{\"type\":\"string\",\"enum\":[\"ESPRESSO\",\"CAPPUCCINO\",\"LATTE\"],\"example\":\"LATTE\"}},\"required\":[\"customerId\",\"drink\"]},\"ApiProblem\":{\"type\":\"object\",\"properties\":{\"type\":{\"type\":\"string\",\"example\":\"urn:coffee-flow:error:order_not_found\"},\"title\":{\"type\":\"string\",\"example\":\"Not Found\"},\"status\":{\"type\":\"integer\",\"format\":\"int32\",\"example\":404},\"detail\":{\"type\":\"string\",\"example\":\"Order not found\"},\"instance\":{\"type\":\"string\",\"example\":\"/api/v2/orders/missing\"},\"code\":{\"type\":\"string\",\"example\":\"ORDER_NOT_FOUND\"}},\"required\":[\"code\",\"detail\",\"instance\",\"status\",\"title\",\"type\"]}}}}",
+      "seconds": 0.145
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/v3/api-docs/v2",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "3748",
+        "Date": "Tue, 08 Dec 2026 09:02:41 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"Coffee-Flow API\",\"version\":\"v2\"},\"servers\":[{\"url\":\"http://127.0.0.1:8080\",\"description\":\"Generated server url\"}],\"paths\":{\"/api/v2/orders\":{\"post\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыс қабылдау: JSON жауап\",\"operationId\":\"createV2\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderRequest\"},\"example\":{\"customerId\":\"C1\",\"drink\":\"LATTE\"}}},\"required\":true},\"responses\":{\"202\":{\"description\":\"Тапсырыс қабылданды\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderResponse\"},\"example\":{\"status\":\"READY\",\"customerId\":\"C1\",\"orderId\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\",\"drink\":\"LATTE\"}}}},\"400\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}}}},\"/api/v2/suppliers/ingredients/{ingredient}\":{\"get\":{\"tags\":[\"supplier-controller\"],\"summary\":\"Сыртқы жеткізушідегі ингредиент қолжетімділігін тексеру\",\"operationId\":\"availability\",\"parameters\":[{\"name\":\"ingredient\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/AvailabilityResponse\"},\"example\":{\"unit\":\"g\",\"availableQuantity\":1000,\"ingredientCode\":\"beans\"}}}},\"404\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}},\"503\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}}}},\"/api/v2/orders/{id}\":{\"get\":{\"tags\":[\"versioned-orders-controller\"],\"summary\":\"Тапсырыс деректері мен күйін алу\",\"operationId\":\"getV2\",\"parameters\":[{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/OrderResponse\"},\"example\":{\"status\":\"READY\",\"customerId\":\"C1\",\"orderId\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\",\"drink\":\"LATTE\"}}}},\"404\":{\"description\":\"RFC 9457 қате жауабы\",\"content\":{\"application/problem+json\":{\"schema\":{\"$ref\":\"#/components/schemas/ApiProblem\"}}}}}}}},\"components\":{\"schemas\":{\"OrderRequest\":{\"type\":\"object\",\"description\":\"Кофе тапсырысы\",\"properties\":{\"customerId\":{\"type\":\"string\",\"example\":\"C1\",\"maxLength\":100,\"minLength\":0},\"drink\":{\"type\":\"string\",\"enum\":[\"ESPRESSO\",\"CAPPUCCINO\",\"LATTE\"],\"example\":\"LATTE\"}},\"required\":[\"customerId\",\"drink\"]},\"OrderResponse\":{\"type\":\"object\",\"description\":\"Тапсырыстың нақты ағымдағы күйі\",\"properties\":{\"orderId\":{\"type\":\"string\",\"example\":\"31cdd75a-61c0-40ad-bd0c-b30691de598c\"},\"customerId\":{\"type\":\"string\",\"example\":\"C1\"},\"drink\":{\"type\":\"string\",\"enum\":[\"ESPRESSO\",\"CAPPUCCINO\",\"LATTE\"],\"example\":\"LATTE\"},\"status\":{\"type\":\"string\",\"enum\":[\"NEW\",\"PREPARING\",\"READY\",\"REJECTED\"],\"example\":\"READY\"}}},\"AvailabilityResponse\":{\"type\":\"object\",\"properties\":{\"ingredientCode\":{\"type\":\"string\"},\"availableQuantity\":{\"type\":\"integer\",\"format\":\"int32\"},\"unit\":{\"type\":\"string\"}}},\"ApiProblem\":{\"type\":\"object\",\"properties\":{\"type\":{\"type\":\"string\",\"example\":\"urn:coffee-flow:error:order_not_found\"},\"title\":{\"type\":\"string\",\"example\":\"Not Found\"},\"status\":{\"type\":\"integer\",\"format\":\"int32\",\"example\":404},\"detail\":{\"type\":\"string\",\"example\":\"Order not found\"},\"instance\":{\"type\":\"string\",\"example\":\"/api/v2/orders/missing\"},\"code\":{\"type\":\"string\",\"example\":\"ORDER_NOT_FOUND\"}},\"required\":[\"code\",\"detail\",\"instance\",\"status\",\"title\",\"type\"]}}}}",
+      "seconds": 0.154
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v1/orders",
+      "status": 202,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "36",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5",
+      "seconds": 0.166
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v1/orders/df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5",
+      "status": 200,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders/df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "5",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "READY",
+      "seconds": 0.006
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/orders/df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"df7a2c37-1c60-48a6-a7b7-cf4fbdac87a5\",\"customerId\":\"C1\",\"drink\":\"LATTE\",\"status\":\"READY\"}",
+      "seconds": 0.014
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v2/orders",
+      "status": 202,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"dd5ea405-fab5-409d-81d7-5b5f81021bd9\",\"customerId\":\"C1\",\"drink\":\"ESPRESSO\",\"status\":\"READY\"}",
+      "seconds": 0.01
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v1/orders/dd5ea405-fab5-409d-81d7-5b5f81021bd9",
+      "status": 200,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders/dd5ea405-fab5-409d-81d7-5b5f81021bd9>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "5",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "READY",
+      "seconds": 0.005
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/orders/dd5ea405-fab5-409d-81d7-5b5f81021bd9",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"dd5ea405-fab5-409d-81d7-5b5f81021bd9\",\"customerId\":\"C1\",\"drink\":\"ESPRESSO\",\"status\":\"READY\"}",
+      "seconds": 0.004
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v1/orders",
+      "status": 202,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "36",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "2dd8264a-2d4a-484f-9110-c5b2774e76ca",
+      "seconds": 0.008
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v1/orders/2dd8264a-2d4a-484f-9110-c5b2774e76ca",
+      "status": 200,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders/2dd8264a-2d4a-484f-9110-c5b2774e76ca>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "5",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "READY",
+      "seconds": 0.004
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/orders/2dd8264a-2d4a-484f-9110-c5b2774e76ca",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"2dd8264a-2d4a-484f-9110-c5b2774e76ca\",\"customerId\":\"C1\",\"drink\":\"LATTE\",\"status\":\"READY\"}",
+      "seconds": 0.005
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v1/orders",
+      "status": 202,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "36",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "b9923ed5-3a6d-476c-a065-3b877c83e0a1",
+      "seconds": 0.008
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v1/orders/b9923ed5-3a6d-476c-a065-3b877c83e0a1",
+      "status": 200,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders/b9923ed5-3a6d-476c-a065-3b877c83e0a1>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "8",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "REJECTED",
+      "seconds": 0.004
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/orders/b9923ed5-3a6d-476c-a065-3b877c83e0a1",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"b9923ed5-3a6d-476c-a065-3b877c83e0a1\",\"customerId\":\"C1\",\"drink\":\"LATTE\",\"status\":\"REJECTED\"}",
+      "seconds": 0.004
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/orders/missing",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:order_not_found\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Order not found\",\"instance\":\"/api/v2/orders/missing\",\"code\":\"ORDER_NOT_FOUND\"}",
+      "seconds": 0.022
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v2/orders",
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:validation_failed\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Required fields are missing or invalid\",\"instance\":\"/api/v2/orders\",\"code\":\"VALIDATION_FAILED\"}",
+      "seconds": 0.037
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v2/orders",
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:invalid_drink\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Invalid drink\",\"instance\":\"/api/v2/orders\",\"code\":\"INVALID_DRINK\"}",
+      "seconds": 0.008
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v1/orders",
+      "status": 400,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders>; rel=\"successor-version\"",
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:validation_failed\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"Invalid request body\",\"instance\":\"/api/v1/orders\",\"code\":\"VALIDATION_FAILED\"}",
+      "seconds": 0.006
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/orders/missing",
+      "status": 404,
+      "headers": {
+        "Content-Length": "0",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "",
+      "seconds": 0.005
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8091/__admin/mode",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "18"
+      },
+      "body": "{\"mode\": \"normal\"}",
+      "seconds": 0.022
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"ingredientCode\":\"beans\",\"availableQuantity\":1000,\"unit\":\"g\"}",
+      "seconds": 0.137
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/missing",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_ingredient_not_found\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Supplier ingredient not found\",\"instance\":\"/api/v2/suppliers/ingredients/missing\",\"code\":\"SUPPLIER_INGREDIENT_NOT_FOUND\"}",
+      "seconds": 0.029
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8091/__admin/mode",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "19"
+      },
+      "body": "{\"mode\": \"recover\"}",
+      "seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"ingredientCode\":\"beans\",\"availableQuantity\":1000,\"unit\":\"g\"}",
+      "seconds": 0.229
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/__admin/stats",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "31"
+      },
+      "body": "{\"mode\": \"recover\", \"calls\": 2}",
+      "seconds": 0.002
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8091/__admin/mode",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:42 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "19"
+      },
+      "body": "{\"mode\": \"timeout\"}",
+      "seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:49 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 6.654
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/__admin/stats",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:49 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "31"
+      },
+      "body": "{\"mode\": \"timeout\", \"calls\": 3}",
+      "seconds": 0.002
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8091/__admin/mode",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:49 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "16"
+      },
+      "body": "{\"mode\": \"down\"}",
+      "seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:49 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.632
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:50 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.624
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:51 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.633
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:51 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.63
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:52 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.627
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.623
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.641
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.007
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.006
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.008
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.01
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.006
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/__admin/stats",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "29"
+      },
+      "body": "{\"mode\": \"down\", \"calls\": 21}",
+      "seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"type\":\"urn:coffee-flow:error:supplier_unavailable\",\"title\":\"Supplier service unavailable\",\"status\":503,\"detail\":\"Supplier service is temporarily unavailable\",\"instance\":\"/api/v2/suppliers/ingredients/beans\",\"code\":\"SUPPLIER_UNAVAILABLE\"}",
+      "seconds": 0.006
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/__admin/stats",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "29"
+      },
+      "body": "{\"mode\": \"down\", \"calls\": 21}",
+      "seconds": 0.002
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/orders",
+      "status": 202,
+      "headers": {
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "36",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "af846be4-7c1b-45af-b7b4-0db8aa7462e0",
+      "seconds": 0.017
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/orders/af846be4-7c1b-45af-b7b4-0db8aa7462e0",
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "5",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "READY",
+      "seconds": 0.005
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/api/v2/orders",
+      "status": 202,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"bc869802-3833-4e91-bd9c-124cd003aeae\",\"customerId\":\"C1\",\"drink\":\"ESPRESSO\",\"status\":\"READY\"}",
+      "seconds": 0.014
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v1/orders/bc869802-3833-4e91-bd9c-124cd003aeae",
+      "status": 200,
+      "headers": {
+        "Deprecation": "@1796601600",
+        "Sunset": "Mon, 07 Jun 2027 00:00:00 GMT",
+        "Link": "</api/v2/orders/bc869802-3833-4e91-bd9c-124cd003aeae>; rel=\"successor-version\"",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Content-Length": "5",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "READY",
+      "seconds": 0.007
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/orders/bc869802-3833-4e91-bd9c-124cd003aeae",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"orderId\":\"bc869802-3833-4e91-bd9c-124cd003aeae\",\"customerId\":\"C1\",\"drink\":\"ESPRESSO\",\"status\":\"READY\"}",
+      "seconds": 0.009
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8091/__admin/mode",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:02:53 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "18"
+      },
+      "body": "{\"mode\": \"normal\"}",
+      "seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:03:24 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"ingredientCode\":\"beans\",\"availableQuantity\":1000,\"unit\":\"g\"}",
+      "seconds": 0.012
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:03:24 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"ingredientCode\":\"beans\",\"availableQuantity\":1000,\"unit\":\"g\"}",
+      "seconds": 0.009
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/v2/suppliers/ingredients/beans",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Transfer-Encoding": "chunked",
+        "Date": "Tue, 08 Dec 2026 09:03:24 GMT",
+        "Connection": "close"
+      },
+      "body": "{\"ingredientCode\":\"beans\",\"availableQuantity\":1000,\"unit\":\"g\"}",
+      "seconds": 0.009
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/__admin/stats",
+      "status": 200,
+      "headers": {
+        "Server": "BaseHTTP/0.6 Python/3.14.10",
+        "Date": "Tue, 08 Dec 2026 09:03:24 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "30"
+      },
+      "body": "{\"mode\": \"normal\", \"calls\": 3}",
+      "seconds": 0.002
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24800 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------< com.example.coffee-flow:Coffee-Flow >-----------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Coffee-Flow ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Coffee-Flow ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Coffee-Flow ---
+[INFO] skip non existing resourceDirectory /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ Coffee-Flow ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ Coffee-Flow ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.coffee.supplier.SupplierAdapterTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.960 s -- in com.example.coffee.supplier.SupplierAdapterTest
+[INFO] Running com.example.coffee.ResilienceIntegrationTest
+14:03:25.397 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.coffee.ResilienceIntegrationTest]: ResilienceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:03:25.668 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.coffee.CoffeeApplication for test class com.example.coffee.ResilienceIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:26.512+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.ResilienceIntegrationTest     : Starting ResilienceIntegrationTest using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:26.517+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.ResilienceIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:32.474+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:32.474+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:32.476+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T14:03:32.559+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.ResilienceIntegrationTest     : Started ResilienceIntegrationTest in 6.63 seconds (process running for 9.257)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-08T14:03:34.167+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing ESPRESSO for order 33f5fc60-f591-4b23-8131-4075d4c6670e
+2026-12-08T14:03:34.171+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [33f5fc60-f591-4b23-8131-4075d4c6670e] Сіздің эспрессоңыз дайын
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.20 s -- in com.example.coffee.ResilienceIntegrationTest
+[INFO] Running com.example.coffee.LoyaltyListenerTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.321 s -- in com.example.coffee.LoyaltyListenerTests
+[INFO] Running com.example.coffee.CoffeeApplicationTests
+2026-12-08T14:03:35.788+05:00  INFO 22955 --- [Coffee-Flow] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.coffee.CoffeeApplicationTests]: CoffeeApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T14:03:35.797+05:00  INFO 22955 --- [Coffee-Flow] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.coffee.CoffeeApplication for test class com.example.coffee.CoffeeApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:35.876+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.CoffeeApplicationTests  : Starting CoffeeApplicationTests using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:35.877+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.CoffeeApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:38.559+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:38.560+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:38.562+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T14:03:38.603+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.CoffeeApplicationTests  : Started CoffeeApplicationTests in 2.794 seconds (process running for 15.301)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:38.681+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.CoffeeApplicationTests  : Starting CoffeeApplicationTests using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:38.681+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.CoffeeApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:40.587+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:40.588+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:40.589+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T14:03:40.618+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.CoffeeApplicationTests  : Started CoffeeApplicationTests in 1.992 seconds (process running for 17.315)
+2026-12-08T14:03:40.636+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing LATTE for order 9d4b2823-3040-48a1-a467-16f3baf6335d
+2026-12-08T14:03:40.637+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [9d4b2823-3040-48a1-a467-16f3baf6335d] Сіздің латтеңіз дайын
+2026-12-08T14:03:40.651+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing CAPPUCCINO for order c04229d8-348e-44e7-acff-4fc81b3c3342
+2026-12-08T14:03:40.652+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [c04229d8-348e-44e7-acff-4fc81b3c3342] Сіздің капучиноңыз дайын
+2026-12-08T14:03:40.653+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [c04229d8-348e-44e7-acff-4fc81b3c3342] Қызметкерлерге: Сүт таусылып барады, 80 мл қалды
+2026-12-08T14:03:40.660+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [445702bd-35cb-417a-960d-22d1dae51fae] Тапсырыс қабылданбады: сүт жоқ (Not enough milk)
+2026-12-08T14:03:40.668+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing ESPRESSO for order 96743298-1cda-43d9-803c-ff9f6c2be0fc
+2026-12-08T14:03:40.669+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [96743298-1cda-43d9-803c-ff9f6c2be0fc] Сіздің эспрессоңыз дайын
+2026-12-08T14:03:40.677+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing ESPRESSO for order a5be05c3-128f-41b6-b8ac-f8ea32694a30
+2026-12-08T14:03:40.678+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [a5be05c3-128f-41b6-b8ac-f8ea32694a30] Сіздің эспрессоңыз дайын
+2026-12-08T14:03:40.679+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [a5be05c3-128f-41b6-b8ac-f8ea32694a30] Қызметкерлерге: Дән таусылып барады, 18 г қалды
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.908 s -- in com.example.coffee.CoffeeApplicationTests
+[INFO] Running com.example.coffee.OpenApiTest
+2026-12-08T14:03:40.697+05:00  INFO 22955 --- [Coffee-Flow] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.coffee.OpenApiTest]: OpenApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T14:03:40.703+05:00  INFO 22955 --- [Coffee-Flow] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.coffee.CoffeeApplication for test class com.example.coffee.OpenApiTest
+2026-12-08T14:03:41.156+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 416 ms
+2026-12-08T14:03:41.367+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 146 ms
+2026-12-08T14:03:41.573+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 195 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.951 s -- in com.example.coffee.OpenApiTest
+[INFO] Running com.example.coffee.OrderV1ContractTest
+2026-12-08T14:03:41.650+05:00  INFO 22955 --- [Coffee-Flow] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.coffee.OrderV1ContractTest]: OrderV1ContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T14:03:41.654+05:00  INFO 22955 --- [Coffee-Flow] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.coffee.CoffeeApplication for test class com.example.coffee.OrderV1ContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:41.711+05:00  INFO 22955 --- [Coffee-Flow] [           main] com.example.coffee.OrderV1ContractTest   : Starting OrderV1ContractTest using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:41.711+05:00  INFO 22955 --- [Coffee-Flow] [           main] com.example.coffee.OrderV1ContractTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:43.045+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:43.046+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:43.046+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T14:03:43.067+05:00  INFO 22955 --- [Coffee-Flow] [           main] com.example.coffee.OrderV1ContractTest   : Started OrderV1ContractTest in 1.397 seconds (process running for 19.765)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:43.132+05:00  INFO 22955 --- [Coffee-Flow] [           main] com.example.coffee.OrderV1ContractTest   : Starting OrderV1ContractTest using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:43.132+05:00  INFO 22955 --- [Coffee-Flow] [           main] com.example.coffee.OrderV1ContractTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:44.493+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:44.493+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:44.495+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T14:03:44.563+05:00  INFO 22955 --- [Coffee-Flow] [           main] com.example.coffee.OrderV1ContractTest   : Started OrderV1ContractTest in 1.462 seconds (process running for 21.261)
+2026-12-08T14:03:44.664+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing LATTE for order 2630079c-fe3b-433b-bbd1-05c67c32f3ae
+2026-12-08T14:03:44.665+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [2630079c-fe3b-433b-bbd1-05c67c32f3ae] Сіздің латтеңіз дайын
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.072 s -- in com.example.coffee.OrderV1ContractTest
+[INFO] Running com.example.coffee.OrderV2ControllerTest
+2026-12-08T14:03:44.728+05:00  INFO 22955 --- [Coffee-Flow] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.coffee.OrderV2ControllerTest]: OrderV2ControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T14:03:44.733+05:00  INFO 22955 --- [Coffee-Flow] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.coffee.CoffeeApplication for test class com.example.coffee.OrderV2ControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:44.870+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : Starting OrderV2ControllerTest using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:44.871+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:46.011+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:46.012+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:46.012+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T14:03:46.033+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : Started OrderV2ControllerTest in 1.2 seconds (process running for 22.73)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:46.101+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : Starting OrderV2ControllerTest using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:46.101+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:47.166+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:47.167+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:47.168+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T14:03:47.183+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : Started OrderV2ControllerTest in 1.116 seconds (process running for 23.881)
+2026-12-08T14:03:47.208+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing LATTE for order 46a207a0-a893-44c0-bfee-de19b148a520
+2026-12-08T14:03:47.208+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [46a207a0-a893-44c0-bfee-de19b148a520] Сіздің латтеңіз дайын
+2026-12-08T14:03:47.219+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.coffee.listener.BaristaListener      : Preparing LATTE for order f0377dde-7d14-4249-8203-0fac846aa6be
+2026-12-08T14:03:47.220+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [f0377dde-7d14-4249-8203-0fac846aa6be] Сіздің латтеңіз дайын
+2026-12-08T14:03:47.220+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [f0377dde-7d14-4249-8203-0fac846aa6be] Қызметкерлерге: Сүт таусылып барады, 0 мл қалды
+2026-12-08T14:03:47.230+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.e.c.listener.NotificationListener      : [c37884dd-b53c-4e52-828c-e96720e8f2e4] Тапсырыс қабылданбады: сүт жоқ (Not enough milk)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-12-08T14:03:47.266+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : Starting OrderV2ControllerTest using Java 21.0.13.1 with PID 22955 (started by nur in /home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow)
+2026-12-08T14:03:47.266+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T14:03:48.340+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T14:03:48.341+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T14:03:48.341+05:00  INFO 22955 --- [Coffee-Flow] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T14:03:48.357+05:00  INFO 22955 --- [Coffee-Flow] [           main] c.example.coffee.OrderV2ControllerTest   : Started OrderV2ControllerTest in 1.114 seconds (process running for 25.055)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.652 s -- in com.example.coffee.OrderV2ControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.042 s
+[INFO] Finished at: 2026-12-08T14:03:48+05:00
+[INFO] ------------------------------------------------------------------------

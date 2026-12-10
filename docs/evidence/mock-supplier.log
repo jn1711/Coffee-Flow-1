@@ -1,0 +1,50 @@
+127.0.0.1 - - [08/Dec/2026 14:02:42] "POST /__admin/mode HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "GET /ingredients/missing HTTP/1.1" 404 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "POST /__admin/mode HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "GET /__admin/stats HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:42] "POST /__admin/mode HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:47] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "GET /__admin/stats HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "POST /__admin/mode HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:49] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:50] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:50] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:50] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:50] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:51] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:51] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:51] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:51] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:51] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:52] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:52] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:52] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:52] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:52] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "GET /ingredients/beans HTTP/1.1" 503 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "GET /__admin/stats HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "GET /__admin/stats HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:02:53] "POST /__admin/mode HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:03:24] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:03:24] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:03:24] "GET /ingredients/beans HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:03:24] "GET /__admin/stats HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/home/nur/Downloads/тапсырма-2-орындау/Coffee-Flow/scripts/mock_supplier.py", line 59, in <module>
+    ThreadingHTTPServer(('127.0.0.1', 8091), Handler).serve_forever()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/socketserver.py", line 235, in serve_forever
+    ready = selector.select(poll_interval)
+  File "/usr/lib/python3.14/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

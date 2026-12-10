@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: Coffee-Flow
+supplier:
+  base-url: ${SUPPLIER_BASE_URL:http://localhost:8091}
+  connect-timeout: 1s
+  read-timeout: 2s
+resilience4j:
+  retry:
+    retry-aspect-order: 2
+    instances:
+      supplier:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - com.example.coffee.supplier.TransientSupplierException
+  circuitbreaker:
+    circuit-breaker-aspect-order: 1
+    instances:
+      supplier:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        ignore-exceptions:
+          - com.example.coffee.supplier.SupplierIngredientNotFoundException
+        record-exceptions:
+          - com.example.coffee.supplier.SupplierUnavailableException
