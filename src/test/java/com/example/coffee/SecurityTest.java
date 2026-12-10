@@ -95,7 +95,11 @@ class SecurityTest {
     assertThat(profile.size()).isEqualTo(3);
     assertThat(encoder.matches(PASSWORD, accounts.loadUserByUsername(name).getPassword())).isTrue();
     mvc.perform(request).andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("USERNAME_TAKEN"));
-    error(get("/api/v2/suppliers/ingredients/beans").header("Authorization", bearer(name)), 403, "Forbidden");
+    String auth = bearer(name);
+    error(get("/api/v2/suppliers/ingredients/beans").header("Authorization", auth), 403, "Forbidden");
+    String id = order("/api/v2/orders", auth);
+    mvc.perform(get("/api/v2/orders/{id}", id).header("Authorization", auth))
+        .andExpect(status().isOk()).andExpect(jsonPath("$.orderId").value(id));
   }
 
   @ParameterizedTest @ValueSource(strings = {"register", "login"})

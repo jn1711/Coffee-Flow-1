@@ -12,10 +12,10 @@ read -rsp 'user1 құпиясөзі: ' USER1_PASSWORD; echo
 read -rsp 'user2 құпиясөзі: ' USER2_PASSWORD; echo
 export ADMIN_PASSWORD USER1_PASSWORD USER2_PASSWORD
 export JWT_SECRET="$(openssl rand -hex 32)"
-./mvnw clean test
-./mvnw clean verify
-java -jar target/Coffee-Flow-0.0.1-SNAPSHOT.jar
+./mvnw clean test && ./mvnw clean verify && java -jar target/Coffee-Flow-0.0.1-SNAPSHOT.jar
 ```
+
+Екі Maven іске қосуында да Surefire қорытындысын тексеріңіз. Толық жиында 43 сценарий бар. HTTP тесттері жергілікті уақытша TCP портын ашады. Тәуелділіктер түгел кэштелген болса, Maven командаларында `./mvnw -o` қолданыңыз.
 
 Әзірлеу кезінде қолданбаны сол терминалда `./mvnw spring-boot:run` командасымен де іске қосуға болады. Әкімшілік жеткізуші сценарийі үшін екінші терминалда `python3 scripts/mock_supplier.py` іске қосыңыз. Әдепкі жеткізуші мекенжайы `http://localhost:8091`. Оны `SUPPLIER_BASE_URL` өзгертеді.
 
