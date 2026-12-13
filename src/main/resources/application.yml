@@ -29,3 +29,25 @@ resilience4j:
           - com.example.coffee.supplier.SupplierIngredientNotFoundException
         record-exceptions:
           - com.example.coffee.supplier.SupplierUnavailableException
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      discovery:
+        enabled: false
+coffee:
+  security:
+    admin-password: ${ADMIN_PASSWORD}
+    user1-password: ${USER1_PASSWORD}
+    user2-password: ${USER2_PASSWORD}
+    jwt-secret: ${JWT_SECRET}
+springdoc:
+  swagger-ui:
+    urls-primary-name: Coffee-Flow
+  show-actuator: true

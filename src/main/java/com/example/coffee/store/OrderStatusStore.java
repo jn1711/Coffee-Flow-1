@@ -20,6 +20,8 @@ public class OrderStatusStore {
 		statuses.replace(correlationId, expected, next);
 	}
 
+	public void remove(String id) { statuses.remove(id); }
+
 	public Optional<String> get(String correlationId) {
 		return Optional.ofNullable(statuses.get(correlationId));
 	}

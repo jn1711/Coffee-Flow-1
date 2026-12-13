@@ -20,6 +20,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
+@org.springframework.security.test.context.support.WithMockUser(roles = "ADMIN")
 @SpringBootTest
 @AutoConfigureMockMvc
 class ResilienceIntegrationTest {

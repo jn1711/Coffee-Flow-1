@@ -1,0 +1,64 @@
+name: Coffee-Flow CI
+
+on:
+  push:
+    branches: [main, ci-versioning]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Verify SemVer rules
+        run: python3 assignment-006/test_semver.py
+
+      - name: Verify order status schema expansion
+        run: python3 assignment-006/test_order_status_expand.py
+
+      - name: Calculate release version
+        id: version
+        env:
+          MAIN_BASE: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/main' && github.sha) || 'refs/remotes/origin/main' }}
+        run: |
+          version=$(python3 assignment-006/semver.py --base "$MAIN_BASE")
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+          printf 'Release version: %s\n' "$version"
+
+      - name: Prepare release build
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: python3 -B assignment-006/prepare_build.py "$RELEASE_VERSION" "$RUNNER_TEMP/coffee-flow-ci"
+
+      - name: Build and run unit, integration, regression and architecture tests
+        id: verify
+        working-directory: ${{ runner.temp }}/coffee-flow-ci
+        run: ./mvnw --batch-mode --no-transfer-progress -DfailIfNoTests=true clean verify
+
+      - name: Upload test reports
+        if: ${{ !cancelled() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: ${{ runner.temp }}/coffee-flow-ci/target/surefire-reports/
+
+      - name: Upload release JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: Coffee-Flow-${{ steps.version.outputs.version }}
+          path: ${{ runner.temp }}/coffee-flow-ci/target/Coffee-Flow-${{ steps.version.outputs.version }}.jar
+          if-no-files-found: error

@@ -1,0 +1,29 @@
+clean test (offline)
+[ERROR] Tests run: 44, Failures: 0, Errors: 9, Skipped: 0
+[ERROR] BUILD FAILURE
+
+clean verify (offline)
+[INFO] Compiling 40 source files with javac [debug parameters release 21] to target/classes
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target/test-classes
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 13.49 s <<< FAILURE! -- in com.example.coffee.SecurityHttpTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.393 s -- in com.example.coffee.supplier.SupplierAdapterTest
+[ERROR] Tests run: 7, Failures: 0, Errors: 7, Skipped: 0, Time elapsed: 0.067 s <<< FAILURE! -- in com.example.coffee.ResilienceIntegrationTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.22 s -- in com.example.coffee.SecurityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.182 s -- in com.example.coffee.LoyaltyListenerTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.403 s -- in com.example.coffee.CoffeeApplicationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.287 s -- in com.example.coffee.OpenApiTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.341 s -- in com.example.coffee.OrderV1ContractTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.example.coffee.security.ConfigurationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.example.coffee.security.CredentialsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.478 s -- in com.example.coffee.OrderV2ControllerTest
+[ERROR] Tests run: 44, Failures: 0, Errors: 9, Skipped: 0
+[ERROR] BUILD FAILURE
+
+Diagnostic JAR packaging only (maven-jar-plugin 3.5.1, Spring Boot 3.4.4)
+[INFO] --- jar:3.5.1:jar (default-cli) @ Coffee-Flow ---
+[INFO] --- spring-boot:3.4.4:repackage (default-cli) @ Coffee-Flow ---
+[INFO] BUILD SUCCESS
+
+java -jar, server.address=127.0.0.1
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat server
+Caused by: java.net.SocketException: Operation not permitted

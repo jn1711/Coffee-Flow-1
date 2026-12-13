@@ -1,104 +1,37 @@
-# Демонстрация: 4-практика
+# Swagger UI арқылы 3 минуттық қорғау
 
-Командаларды Coffee-Flow түбірінде орындаңыз. Java 21 және Maven wrapper қажет; mock үшін Python 3 жеткілікті. Қорды қайта толтыру үшін қолданбаны қайта іске қосыңыз.
+Алдын ала README бойынша қосымшаны және mock_supplier.py сервисін іске қосыңыз. Қолда user2 және admin құпиясөздері болсын. Swagger UI-де Coffee-Flow анықтамасын таңдаңыз. Әр операцияда **Try it out → Execute** қолданыңыз.
 
-## 1. Қызметтерді іске қосу
-Бірінші терминал:
-```bash
-python3 scripts/mock_supplier.py
-```
-Екінші терминал:
-```bash
-./mvnw spring-boot:run
-```
+| Уақыт | Әрекет | Күтілетін нәтиже |
+|---|---|---|
+| 0:00–0:20 | Авторизациясыз Orders → GET /api/v2/orders орындаңыз | 401 және екі өрісті JSON |
+| 0:20–0:50 | Auth → register арқылы жаңа username және кемінде 8 таңбалық құпиясөз енгізіңіз. Қайталап жіберіңіз. login-де сол деректерді қолданыңыз | 201, қайталағанда 409, login жауабында accessToken |
+| 0:50–1:25 | Authorize терезесіне токенді қойыңыз. POST /api/v2/orders үшін `{"customerId":"C1","drink":"LATTE"}` жіберіңіз. orderId көшіріп, GET /api/v2/orders/{id} орындаңыз | 202, кейін 200. Сол ID v1 арқылы да оқылады |
+| 1:25–2:05 | Authorize → Logout. user2 болып кіріп, жаңа токенді Authorize арқылы қосыңыз. Бірінші қолданушының ID-ін ашыңыз, өз тізіміңізді қараңыз. Admin бөлімінен beans сұраңыз | Бөтен ID үшін 403, тізімде бірінші жазба жоқ, әкімшілік сұраныс 403 |
+| 2:05–2:40 | Logout жасап, admin токенін алыңыз. Authorize басып, сол ID және жеткізушінің beans қорын сұраңыз | Екі сұраныс та 200 |
+| 2:40–3:00 | Тест іске қосылған терминал мен Surefire қорытындысын көрсетіңіз. SR талаптарын SECURITY-AUDIT.md арқылы байланыстырыңыз | Нақты іске қосудың өткен тест санын көрсетіңіз |
 
-## 2. Swagger және контракттар
-Браузерде http://localhost:8080/swagger-ui.html ашыңыз. Екі топты кезекпен таңдаңыз.
-```bash
-curl -i http://localhost:8080/swagger-ui.html
-curl -I http://localhost:8080/swagger-ui/index.html
-curl -fsS http://localhost:8080/v3/api-docs
-```
+## Жергілікті HTTP тексерісі
 
-## 3–7. Тапсырыс және көшу
-Үшінші терминалда нақты response ID-сын қолданыңыз:
-```bash
-BASE=http://localhost:8080
-ID=$(curl -fsS -X POST "$BASE/api/v1/orders" -H 'Content-Type: application/json' -d '{"customerId":"C1","drink":"LATTE"}')
-printf '%s\n' "$ID"
-curl -i "$BASE/api/v1/orders/$ID"
-curl -i "$BASE/api/v2/orders/$ID"
-curl -i -X POST "$BASE/api/v2/orders" -H 'Content-Type: application/json' -d '{"customerId":"C2","drink":"ESPRESSO"}'
-```
-v1 GET мәтіндік READY, v2 JSON қайтарады. v1 response-та Deprecation, Sunset, нақты ID-мен Link бар; v2-де жоқ.
+JAR іске қосылып, mock supplier 8091 портын тыңдағанда үшінші терминалда орындаңыз. Бірінші команда Swagger UI HTML файлын тексереді. Екінші команда әр JSON құжатының нұсқасы мен жолдар санын шығарады.
 
-## 8–9. ProblemDetail
 ```bash
-curl -i "$BASE/api/v2/orders/missing"
-curl -i -X POST "$BASE/api/v2/orders" -H 'Content-Type: application/json' -d '{}'
-curl -i -X POST "$BASE/api/v2/orders" -H 'Content-Type: application/json' -d '{"customerId":"C1","drink":"UNKNOWN"}'
-curl -i -X POST "$BASE/api/v1/orders" -H 'Content-Type: application/json' -d '{'
-```
-404 ORDER_NOT_FOUND, 400 VALIDATION_FAILED және INVALID_DRINK; application/problem+json.
-
-## 10. Supplier сәтті жауап және белгісіз өріс
-```bash
-curl -i http://localhost:8091/ingredients/beans
-curl -i "$BASE/api/v2/suppliers/ingredients/beans"
-curl -i "$BASE/api/v2/suppliers/ingredients/missing"
-```
-Mock-тың newField өрісі ішкі жауапқа таралмайды; missing 404, retry жоқ.
-
-## 11–13. Retry, OPEN және 503
-Алдымен есептегішті нөлдеп, бірінші әрекет қате, екіншісі сәтті болатын режим:
-```bash
-curl -fsS -X POST http://localhost:8091/__admin/mode -H 'Content-Type: application/json' -d '{"mode":"recover"}'
-curl -i "$BASE/api/v2/suppliers/ingredients/beans"
-curl -fsS http://localhost:8091/__admin/stats
-```
-`calls:2` — нақты retry. Енді істен шығару:
-```bash
-curl -fsS -X POST http://localhost:8091/__admin/mode -H 'Content-Type: application/json' -d '{"mode":"down"}'
-for i in $(seq 1 15); do
-  curl -sS -o /tmp/coffee-problem.json -w '%{http_code}\n' "$BASE/api/v2/suppliers/ingredients/beans"
+curl -fsSL http://localhost:8080/swagger-ui.html | grep -i 'swagger-ui'
+for group in '' /Coffee-Flow /v1 /v2; do
+  curl -fsS "http://localhost:8080/v3/api-docs${group}" |
+    python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["openapi"], len(d["paths"]))'
 done
-cat /tmp/coffee-problem.json
-curl -fsS http://localhost:8091/__admin/stats
-curl -i "$BASE/api/v2/suppliers/ingredients/beans"
-curl -fsS http://localhost:8091/__admin/stats
-```
-Есептегіш өсуін тоқтатса OPEN күйі сыртқы HTTP-ді тоқтатты. 503 ProblemDetail жалған дерек бермейді. Нақты сан алдыңғы window тарихына байланысты.
-
-Қалпына келу: normal режимге ауыстырып, 30 секунд күтіңіз; HALF_OPEN үшін үш сәтті сұрау:
-```bash
-curl -fsS -X POST http://localhost:8091/__admin/mode -H 'Content-Type: application/json' -d '{"mode":"normal"}'
-sleep 31
-for i in 1 2 3; do curl -i "$BASE/api/v2/suppliers/ingredients/beans"; done
-```
-Timeout: клиент шамамен 6.6 секундта үш оқу timeout-ынан кейін 503 береді (DNS/ОЖ үстемесі болуы мүмкін).
-```bash
-curl -i --max-time 15 "$BASE/api/v2/suppliers/ingredients/timeout"
+for path in health info env beans configprops; do
+  curl -sS -o /dev/null -w "$path %{http_code}\n" "http://localhost:8080/actuator/$path"
+done
 ```
 
-## 14. Жеткізуші құласа да кофе жұмыс істейді
-```bash
-curl -fsS -X POST http://localhost:8091/__admin/mode -H 'Content-Type: application/json' -d '{"mode":"down"}'
-curl -i "$BASE/api/v2/suppliers/ingredients/beans"
-ID2=$(curl -fsS -X POST "$BASE/orders" -H 'Content-Type: application/json' -d '{"customerId":"offline","drink":"ESPRESSO"}')
-curl -i "$BASE/orders/$ID2"
-```
-Қор болса READY; қор таусылса қалыпты бизнес нәтижесі REJECTED, Supplier қатесіне тәуелді емес.
+Қалыпты күйде health және info үшін 200, қалған үш жол үшін токенсіз 401 күтіледі. Әкімші токенімен сол үш жол үшін 403 күтіледі.
 
-## 15. Тесттер және экспорт
-```bash
-./mvnw clean test
-./mvnw clean verify
-curl -fsS "$BASE/v3/api-docs/v1" -o docs/openapi-v1.json
-curl -fsS "$BASE/v3/api-docs/v2" -o docs/openapi-v2.json
-python3 -m json.tool docs/openapi-v1.json > /dev/null
-python3 -m json.tool docs/openapi-v2.json > /dev/null
-```
-Экспорт тесті осы HTTP-ден алынған файлдарды оқиды. Нәтижелер target/surefire-reports және VERIFICATION_REPORT.md ішінде.
+Swagger UI-де толық тексергенде келесі әрекеттерді де орындаңыз.
 
-## 16. Архитектураны қорғау
-ADR-003.md ішіндегі төрт баламаны, INTEGRATION_AND_COMPATIBILITY.md ішіндегі интеграциялар кестесін және AOP ordering негіздемесін көрсетіңіз. Соңында нақты тест/HTTP дәлелдерін VERIFICATION_REPORT.md арқылы көрсетіңіз.
+1. **Auth** бөлімінде жеті таңбалық құпиясөзбен тіркеліп көріңіз. Күтілетін жауап — 400.
+2. Бір USER токенімен `POST /orders`, `POST /api/v1/orders` және `POST /api/v2/orders` арқылы үш тапсырыс жасаңыз. Legacy мен v1 мәтіндік ID, v2 JSON ішінде orderId қайтарады.
+3. Екінші USER токенімен әр ID-ді үш оқу жолында да тексеріңіз. `GET /orders/{id}`, `GET /api/v1/orders/{id}` және `GET /api/v2/orders/{id}` үшін 403 күтіледі. v2 тізімінде бұл ID-лер болмауы тиіс.
+4. Екінші USER сол ID үшін `PATCH /api/v2/orders/{id}` арқылы `{"note":"pickup"}` жіберіп, кейін DELETE орындасын. Екеуінде де 403 күтіледі. Тапсырыс иесінің токенімен PATCH 204 қайтарады, кейін GET жаңартылған note мәнін көрсетеді.
+5. ADMIN токенімен үш тапсырысты оқып, тізімнен табыңыз. Өзіңіз жасаған демо жазбасын өшіргенде 204, қайта оқығанда 404 күтіледі.

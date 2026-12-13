@@ -36,3 +36,7 @@ build/
 __pycache__/
 *.pyc
 .attach_pid*
+
+.env
+.env.*
+!.env.example

@@ -7,7 +7,7 @@ public final class OrderMapper {
 
   public static VersionedOrdersController.OrderResponse toV2(Order order) {
     return new VersionedOrdersController.OrderResponse(
-        order.orderId(), order.customerId(), order.drink(), order.status());
+        order.orderId(), order.customerId(), order.drink(), order.status(), order.note());
   }
 
   public static String toV1(Order order) {

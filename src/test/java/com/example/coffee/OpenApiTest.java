@@ -33,6 +33,14 @@ class OpenApiTest {
           .isFalse();
     }
     mvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
+    var combined = mvc.perform(get("/v3/api-docs/Coffee-Flow")).andExpect(status().isOk()).andReturn();
+    var spec = json.readTree(combined.getResponse().getContentAsByteArray());
+    assertThat(spec.at("/components/securitySchemes/bearerAuth/scheme").asText()).isEqualTo("bearer");
+    assertThat(spec.at("/paths/~1api~1v2~1orders/post/security/0").has("bearerAuth")).isTrue();
+    for (String path : new String[] {"/api/auth/register", "/api/auth/login"}) {
+      var operation = spec.get("paths").get(path).get("post");
+      assertThat(operation.path("security").size()).isZero();
+    }
     mvc.perform(get("/swagger-ui.html")).andExpect(status().is3xxRedirection());
     mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());
   }
